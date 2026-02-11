@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Darryl Mae Talento - Virtual Assistant</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    .font-display { font-family: 'Playfair Display', serif; }
+    .font-body { font-family: 'Montserrat', sans-serif; }
+    
+    @keyframes lightning-flash {
+      0%, 90%, 100% { opacity: 0; }
+      92%, 94% { opacity: 0.3; }
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    @keyframes glow-pulse {
+      0%, 100% { filter: drop-shadow(0 0 20px rgba(236, 72, 153, 0.3)); }
+      50% { filter: drop-shadow(0 0 40px rgba(236, 72, 153, 0.6)); }
+    }
+    
+    .lightning-bg {
+      animation: lightning-flash 8s infinite;
+    }
+    
+    .float-animation {
+      animation: float 6s ease-in-out infinite;
+    }
+    
+    .glow-effect {
+      animation: glow-pulse 3s ease-in-out infinite;
+    }
+    
+    .lightning-bolt {
+      filter: drop-shadow(0 0 10px rgba(236, 72, 153, 0.8));
+    }
+    
+    .gradient-text {
+      background: linear-gradient(135deg, #ec4899 0%, #f9a8d4 50%, #ec4899 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(236, 72, 153, 0.2);
+    }
+    
+    .btn-glow {
+      box-shadow: 0 0 20px rgba(236, 72, 153, 0.4);
+      transition: all 0.3s ease;
+    }
+    
+    .btn-glow:hover {
+      box-shadow: 0 0 30px rgba(236, 72, 153, 0.6);
+      transform: scale(1.05);
+    }
+    
+    .section-divider {
+      background: linear-gradient(90deg, transparent 0%, #ec4899 50%, transparent 100%);
+      height: 1px;
+    }
+    
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: #0a0a0a;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #ec4899, #be185d);
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="h-full font-body bg-black text-white overflow-x-hidden">
+  <div id="app-wrapper" class="w-full h-full overflow-auto relative">
+    
+    <!-- Lightning Background Effects -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden">
+      <!-- Lightning Bolt 1 -->
+      <svg class="absolute top-0 left-1/4 w-64 h-96 lightning-bg lightning-bolt" viewBox="0 0 100 200" fill="none">
+        <path d="M50 0 L30 80 L50 80 L20 200 L60 100 L40 100 Z" fill="url(#lightning-gradient-1)" opacity="0.3"/>
+        <defs>
+          <linearGradient id="lightning-gradient-1" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ec4899"/>
+            <stop offset="100%" stop-color="#f9a8d4"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      
+      <!-- Lightning Bolt 2 -->
+      <svg class="absolute top-20 right-1/4 w-48 h-80 lightning-bg lightning-bolt" style="animation-delay: 3s;" viewBox="0 0 100 200" fill="none">
+        <path d="M60 0 L40 60 L55 60 L25 160 L70 80 L50 80 Z" fill="url(#lightning-gradient-2)" opacity="0.2"/>
+        <defs>
+          <linearGradient id="lightning-gradient-2" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#f9a8d4"/>
+            <stop offset="100%" stop-color="#ec4899"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      
+      <!-- Ambient Glow -->
+      <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-96 h-96 rounded-full bg-pink-500/10 blur-3xl"></div>
+      <div class="absolute bottom-1/4 right-1/4 w-64 h-64 rounded-full bg-pink-400/5 blur-2xl"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-md border-b border-pink-500/20">
+      <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+        <div class="font-display text-2xl font-bold gradient-text">DM</div>
+        <div class="hidden md:flex gap-8 font-body text-sm tracking-wide">
+          <a href="#home" class="text-pink-300 hover:text-pink-400 transition-colors">Home</a>
+          <a href="#about" class="text-gray-400 hover:text-pink-400 transition-colors">About</a>
+          <a href="#expertise" class="text-gray-400 hover:text-pink-400 transition-colors">Expertise</a>
+          <a href="#tools" class="text-gray-400 hover:text-pink-400 transition-colors">Tools</a>
+          <a href="#portfolio" class="text-gray-400 hover:text-pink-400 transition-colors">Portfolio</a>
+          <a href="#contact" class="text-gray-400 hover:text-pink-400 transition-colors">Contact</a>
+        </div>
+        <button class="md:hidden text-pink-400">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative px-6 pt-20">
+      <div class="max-w-4xl mx-auto text-center relative z-10">
+        <!-- Decorative Elements -->
+        <div class="absolute -top-10 -left-10 w-20 h-20 border border-pink-500/30 rounded-full float-animation"></div>
+        <div class="absolute -bottom-10 -right-10 w-16 h-16 bg-pink-500/10 rounded-full float-animation" style="animation-delay: 2s;"></div>
+        
+        <!-- Small Lightning Accent -->
+        <svg class="absolute -left-20 top-1/2 w-12 h-24 glow-effect" viewBox="0 0 50 100" fill="none">
+          <path d="M25 0 L15 40 L25 40 L10 100 L35 50 L22 50 Z" fill="#ec4899" opacity="0.6"/>
+        </svg>
+        
+        <p id="hero-greeting" class="font-body text-pink-400 text-lg mb-4 tracking-widest uppercase">Hey, it's me, Darryl!</p>
+        <h1 id="hero-name" class="font-display text-5xl md:text-7xl font-bold mb-4 leading-tight">
+          <span class="text-white">Darryl Mae</span>
+          <span class="gradient-text"> Talento</span>
+        </h1>
+        <h2 id="hero-title" class="font-display text-2xl md:text-3xl text-pink-300 mb-6 font-light italic">Your Best Virtual Assistant</h2>
+        <p id="hero-intro" class="font-body text-gray-400 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
+          Transforming your vision into reality with precision, creativity, and unwavering dedication. Let me handle the details while you focus on what matters most.
+        </p>
+        <a href="#contact" id="hero-button" class="inline-block bg-gradient-to-r from-pink-600 to-pink-500 text-white font-semibold px-10 py-4 rounded-full btn-glow font-body tracking-wide">
+          Work With Me Now
+        </a>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 float-animation">
+          <svg class="w-6 h-10 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 40">
+            <rect x="6" y="2" width="12" height="20" rx="6" stroke-width="2"/>
+            <circle cx="12" cy="10" r="2" fill="currentColor"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Divider -->
+    <div class="section-divider max-w-4xl mx-auto"></div>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 px-6 relative">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+          <!-- Image Placeholder -->
+          <div class="relative">
+            <div class="w-full aspect-square bg-gradient-to-br from-pink-900/40 to-black rounded-2xl border border-pink-500/30 overflow-hidden relative">
+              <!-- Abstract Profile Silhouette -->
+              <svg class="w-full h-full p-12 opacity-60" viewBox="0 0 200 200" fill="none">
+                <circle cx="100" cy="70" r="45" fill="url(#profile-gradient)"/>
+                <ellipse cx="100" cy="180" rx="70" ry="50" fill="url(#profile-gradient)"/>
+                <defs>
+                  <linearGradient id="profile-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ec4899"/>
+                    <stop offset="100%" stop-color="#be185d"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <!-- Decorative Frame -->
+              <div class="absolute inset-4 border-2 border-pink-500/20 rounded-xl"></div>
+            </div>
+            <!-- Floating Accent -->
+            <div class="absolute -bottom-4 -right-4 w-24 h-24 bg-pink-500/20 rounded-full blur-xl"></div>
+          </div>
+          
+          <!-- Content -->
+          <div>
+            <p class="text-pink-400 font-body text-sm tracking-widest uppercase mb-4">Get To Know Me</p>
+            <h2 id="about-heading" class="font-display text-4xl md:text-5xl font-bold mb-6 gradient-text">About Me</h2>
+            <p id="about-text" class="font-body text-gray-300 leading-relaxed mb-6">
+              Hello, lovely! I'm Darryl Mae Talento — a passionate and dedicated Virtual Assistant with a heart for helping entrepreneurs and businesses thrive. With a keen eye for detail and a creative spirit, I bring both professionalism and warmth to every project I touch.
+            </p>
+            <p class="font-body text-gray-400 leading-relaxed mb-8">
+              My mission is simple: to be the supportive force behind your success. Whether it's managing your social media presence, designing stunning visuals, or orchestrating your next big launch, I'm here to make magic happen. Let's create something beautiful together! ✨
+            </p>
+            <div class="flex gap-6">
+              <div class="text-center">
+                <div class="font-display text-3xl font-bold text-pink-400">5+</div>
+                <div class="font-body text-sm text-gray-500">Years Experience</div>
+              </div>
+              <div class="text-center">
+                <div class="font-display text-3xl font-bold text-pink-400">50+</div>
+                <div class="font-body text-sm text-gray-500">Happy Clients</div>
+              </div>
+              <div class="text-center">
+                <div class="font-display text-3xl font-bold text-pink-400">100+</div>
+                <div class="font-body text-sm text-gray-500">Projects Done</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Divider -->
+    <div class="section-divider max-w-4xl mx-auto"></div>
+
+    <!-- Expertise Section -->
+    <section id="expertise" class="py-24 px-6 relative">
+      <!-- Background Lightning -->
+      <svg class="absolute top-0 right-0 w-32 h-64 lightning-bg opacity-20" viewBox="0 0 100 200" fill="none">
+        <path d="M50 0 L30 80 L50 80 L20 200 L60 100 L40 100 Z" fill="#ec4899"/>
+      </svg>
+      
+      <div class="max-w-6xl mx-auto relative z-10">
+        <div class="text-center mb-16">
+          <p class="text-pink-400 font-body text-sm tracking-widest uppercase mb-4">What I Do Best</p>
+          <h2 class="font-display text-4xl md:text-5xl font-bold gradient-text">My Expertise</h2>
+        </div>
+        
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+          <!-- Expertise Cards -->
+          <div class="bg-gradient-to-br from-gray-900 to-black p-6 rounded-xl border border-pink-500/20 card-hover text-center">
+            <div class="w-16 h-16 mx-auto mb-4 bg-pink-500/10 rounded-full flex items-center justify-center">
+              <svg class="w-8 h-8 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"/>
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-semibold text-white mb-2">Social Media Management</h3>
+            <p class="font-body text-gray-500 text-sm">Strategic content & engagement</p>
+          </div>
+          
+          <div class="bg-gradient-to-br from-gray-900 to-black p-6 rounded-xl border border-pink-500/20 card-hover text-center">
+            <div class="w-16 h-16 mx-auto mb-4 bg-pink-500/10 rounded-full flex items-center justify-center">
+              <svg class="w-8 h-8 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"/>
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-semibold text-white mb-2">Digital Marketing</h3>
+            <p class="font-body text-gray-500 text-sm">Results-driven campaigns</p>
+          </div>
+          
+          <div class="bg-gradient-to-br from-gray-900 to-black p-6 rounded-xl border border-pink-500/20 card-hover text-center">
+            <div class="w-16 h-16 mx-auto mb-4 bg-pink-500/10 rounded-full flex items-center justify-center">
+              <svg class="w-8 h-8 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-semibold text-white mb-2">Website Design</h3>
+            <p class="font-body text-gray-500 text-sm">Beautiful & functional sites</p>
+          </div>
+          
+          <div class="bg-gradient-to-br from-gray-900 to-black p-6 rounded-xl border border-pink-500/20 card-hover text-center">
+            <div class="w-16 h-16 mx-auto mb-4 bg-pink-500/10 rounded-full flex items-center justify-center">
+              <svg class="w-8 h-8 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-semibold text-white mb-2">Email Campaigns</h3>
+            <p class="font-body text-gray-500 text-sm">Engaging newsletters</p>
+          </div>
+          
+          <div class="bg-gradient-to-br from-gray-900 to-black p-6 rounded-xl border border-pink-500/20 card-hover text-center">
+            <div class="w-16 h-16 mx-auto mb-4 bg-pink-500/10 rounded-full flex items-center justify-center">
+              <svg class="w-8 h-8 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/>
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-semibold text-white mb-2">Podcast Management</h3>
+            <p class="font-body text-gray-500 text-sm">End-to-end production</p>
+          </div>
+          
+          <div class="bg-gradient-to-br from-gray-900 to-black p-6 rounded-xl border border-pink-500/20 card-hover text-center">
+            <div class="w-16 h-16 mx-auto mb-4 bg-pink-500/10 rounded-full flex items-center justify-center">
+              <svg class="w-8 h-8 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-semibold text-white mb-2">Marketing Research</h3>
+            <p class="font-body text-gray-500 text-sm">Data-driven insights</p>
+          </div>
+          
+          <div class="bg-gradient-to-br from-gray-900 to-black p-6 rounded-xl border border-pink-500/20 card-hover text-center">
+            <div class="w-16 h-16 mx-auto mb-4 bg-pink-500/10 rounded-full flex items-center justify-center">
+              <svg class="w-8 h-8 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-semibold text-white mb-2">Graphic Design</h3>
+            <p class="font-body text-gray-500 text-sm">Eye-catching visuals</p>
+          </div>
+          
+          <div class="bg-gradient-to-br from-gray-900 to-black p-6 rounded-xl border border-pink-500/20 card-hover text-center">
+            <div class="w-16 h-16 mx-auto mb-4 bg-pink-500/10 rounded-full flex items-center justify-center">
+              <svg class="w-8 h-8 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/>
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-semibold text-white mb-2">Project Management</h3>
+            <p class="font-body text-gray-500 text-sm">Organized & efficient</p>
+          </div>
+          
+          <div class="bg-gradient-to-br from-gray-900 to-black p-6 rounded-xl border border-pink-500/20 card-hover text-center">
+            <div class="w-16 h-16 mx-auto mb-4 bg-pink-500/10 rounded-full flex items-center justify-center">
+              <svg class="w-8 h-8 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"/>
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-semibold text-white mb-2">Launch Support</h3>
+            <p class="font-body text-gray-500 text-sm">Seamless product launches</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Divider -->
+    <div class="section-divider max-w-4xl mx-auto"></div>
+
+    <!-- Tools Section -->
+    <section id="tools" class="py-24 px-6 relative">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16">
+          <p class="text-pink-400 font-body text-sm tracking-widest uppercase mb-4">My Tech Stack</p>
+          <h2 class="font-display text-4xl md:text-5xl font-bold gradient-text">Tools I Use</h2>
+        </div>
+        
+        <div class="grid grid-cols-3 md:grid-cols-6 gap-6">
+          <!-- Tool Icons -->
+          <div class="bg-gray-900/50 p-6 rounded-xl border border-pink-500/10 flex flex-col items-center justify-center card-hover">
+            <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-700 rounded-lg flex items-center justify-center mb-3">
+              <span class="text-white font-bold text-xl">C</span>
+            </div>
+            <span class="font-body text-xs text-gray-400">Canva</span>
+          </div>
+          
+          <div class="bg-gray-900/50 p-6 rounded-xl border border-pink-500/10 flex flex-col items-center justify-center card-hover">
+            <div class="w-12 h-12 bg-gradient-to-br from-pink-500 to-red-500 rounded-lg flex items-center justify-center mb-3">
+              <span class="text-white font-bold text-xl">Ai</span>
+            </div>
+            <span class="font-body text-xs text-gray-400">Illustrator</span>
+          </div>
+          
+          <div class="bg-gray-900/50 p-6 rounded-xl border border-pink-500/10 flex flex-col items-center justify-center card-hover">
+            <div class="w-12 h-12 bg-gradient-to-br from-blue-600 to-blue-900 rounded-lg flex items-center justify-center mb-3">
+              <span class="text-white font-bold text-xl">Ps</span>
+            </div>
+            <span class="font-body text-xs text-gray-400">Photoshop</span>
+          </div>
+          
+          <div class="bg-gray-900/50 p-6 rounded-xl border border-pink-500/10 flex flex-col items-center justify-center card-hover">
+            <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-purple-700 rounded-lg flex items-center justify-center mb-3">
+              <span class="text-white font-bold text-xl">N</span>
+            </div>
+            <span class="font-body text-xs text-gray-400">Notion</span>
+          </div>
+          
+          <div class="bg-gray-900/50 p-6 rounded-xl border border-pink-500/10 flex flex-col items-center justify-center card-hover">
+            <div class="w-12 h-12 bg-gradient-to-br from-green-500 to-green-700 rounded-lg flex items-center justify-center mb-3">
+              <span class="text-white font-bold text-xl">A</span>
+            </div>
+            <span class="font-body text-xs text-gray-400">Asana</span>
+          </div>
+          
+          <div class="bg-gray-900/50 p-6 rounded-xl border border-pink-500/10 flex flex-col items-center justify-center card-hover">
+            <div class="w-12 h-12 bg-gradient-to-br from-orange-500 to-yellow-500 rounded-lg flex items-center justify-center mb-3">
+              <span class="text-white font-bold text-xl">M</span>
+            </div>
+            <span class="font-body text-xs text-gray-400">Mailchimp</span>
+          </div>
+          
+          <div class="bg-gray-900/50 p-6 rounded-xl border border-pink-500/10 flex flex-col items-center justify-center card-hover">
+            <div class="w-12 h-12 bg-gradient-to-br from-blue-400 to-blue-600 rounded-lg flex items-center justify-center mb-3">
+              <span class="text-white font-bold text-xl">Z</span>
+            </div>
+            <span class="font-body text-xs text-gray-400">Zoom</span>
+          </div>
+          
+          <div class="bg-gray-900/50 p-6 rounded-xl border border-pink-500/10 flex flex-col items-center justify-center card-hover">
+            <div class="w-12 h-12 bg-gradient-to-br from-purple-600 to-indigo-600 rounded-lg flex items-center justify-center mb-3">
+              <span class="text-white font-bold text-xl">S</span>
+            </div>
+            <span class="font-body text-xs text-gray-400">Slack</span>
+          </div>
+          
+          <div class="bg-gray-900/50 p-6 rounded-xl border border-pink-500/10 flex flex-col items-center justify-center card-hover">
+            <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-lg flex items-center justify-center mb-3">
+              <span class="text-white font-bold text-xl">T</span>
+            </div>
+            <span class="font-body text-xs text-gray-400">Trello</span>
+          </div>
+          
+          <div class="bg-gray-900/50 p-6 rounded-xl border border-pink-500/10 flex flex-col items-center justify-center card-hover">
+            <div class="w-12 h-12 bg-gradient-to-br from-green-400 to-blue-500 rounded-lg flex items-center justify-center mb-3">
+              <span class="text-white font-bold text-xl">G</span>
+            </div>
+            <span class="font-body text-xs text-gray-400">Google Suite</span>
+          </div>
+          
+          <div class="bg-gray-900/50 p-6 rounded-xl border border-pink-500/10 flex flex-col items-center justify-center card-hover">
+            <div class="w-12 h-12 bg-gradient-to-br from-pink-400 to-pink-600 rounded-lg flex items-center justify-center mb-3">
+              <span class="text-white font-bold text-xl">Fm</span>
+            </div>
+            <span class="font-body text-xs text-gray-400">Figma</span>
+          </div>
+          
+          <div class="bg-gray-900/50 p-6 rounded-xl border border-pink-500/10 flex flex-col items-center justify-center card-hover">
+            <div class="w-12 h-12 bg-gradient-to-br from-rose-500 to-pink-600 rounded-lg flex items-center justify-center mb-3">
+              <span class="text-white font-bold text-xl">K</span>
+            </div>
+            <span class="font-body text-xs text-gray-400">Kajabi</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Divider -->
+    <div class="section-divider max-w-4xl mx-auto"></div>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-24 px-6 relative">
+      <!-- Background Lightning -->
+      <svg class="absolute bottom-0 left-10 w-24 h-48 lightning-bg opacity-10" viewBox="0 0 100 200" fill="none">
+        <path d="M50 0 L30 80 L50 80 L20 200 L60 100 L40 100 Z" fill="#ec4899"/>
+      </svg>
+      
+      <div class="max-w-6xl mx-auto relative z-10">
+        <div class="text-center mb-16">
+          <p class="text-pink-400 font-body text-sm tracking-widest uppercase mb-4">Featured Work</p>
+          <h2 class="font-display text-4xl md:text-5xl font-bold gradient-text">My Portfolio</h2>
+        </div>
+        
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Portfolio Card 1 -->
+          <div class="group relative bg-gradient-to-br from-gray-900 to-black rounded-2xl overflow-hidden border border-pink-500/20 card-hover">
+            <div class="aspect-video bg-gradient-to-br from-pink-900/30 to-purple-900/30 flex items-center justify-center">
+              <svg class="w-16 h-16 text-pink-500/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+              </svg>
+            </div>
+            <div class="p-6">
+              <span class="text-pink-400 text-xs font-body uppercase tracking-wider">Social Media</span>
+              <h3 class="font-display text-xl font-semibold text-white mt-2 mb-2">Brand Campaign</h3>
+              <p class="font-body text-gray-500 text-sm">Instagram content strategy & design</p>
+            </div>
+            <div class="absolute inset-0 bg-pink-500/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+          </div>
+          
+          <!-- Portfolio Card 2 -->
+          <div class="group relative bg-gradient-to-br from-gray-900 to-black rounded-2xl overflow-hidden border border-pink-500/20 card-hover">
+            <div class="aspect-video bg-gradient-to-br from-purple-900/30 to-pink-900/30 flex items-center justify-center">
+              <svg class="w-16 h-16 text-pink-500/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
+            </div>
+            <div class="p-6">
+              <span class="text-pink-400 text-xs font-body uppercase tracking-wider">Web Design</span>
+              <h3 class="font-display text-xl font-semibold text-white mt-2 mb-2">Landing Page Design</h3>
+              <p class="font-body text-gray-500 text-sm">High-converting sales page</p>
+            </div>
+            <div class="absolute inset-0 bg-pink-500/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+          </div>
+          
+          <!-- Portfolio Card 3 -->
+          <div class="group relative bg-gradient-to-br from-gray-900 to-black rounded-2xl overflow-hidden border border-pink-500/20 card-hover">
+            <div class="aspect-video bg-gradient-to-br from-pink-900/30 to-rose-900/30 flex items-center justify-center">
+              <svg class="w-16 h-16 text-pink-500/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
+            </div>
+            <div class="p-6">
+              <span class="text-pink-400 text-xs font-body uppercase tracking-wider">Email Marketing</span>
+              <h3 class="font-display text-xl font-semibold text-white mt-2 mb-2">Newsletter Series</h3>
+              <p class="font-body text-gray-500 text-sm">Automated email sequences</p>
+            </div>
+            <div class="absolute inset-0 bg-pink-500/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+          </div>
+          
+          <!-- Portfolio Card 4 -->
+          <div class="group relative bg-gradient-to-br from-gray-900 to-black rounded-2xl overflow-hidden border border-pink-500/20 card-hover">
+            <div class="aspect-video bg-gradient-to-br from-rose-900/30 to-pink-900/30 flex items-center justify-center">
+              <svg class="w-16 h-16 text-pink-500/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
+              </svg>
+            </div>
+            <div class="p-6">
+              <span class="text-pink-400 text-xs font-body uppercase tracking-wider">Graphic Design</span>
+              <h3 class="font-display text-xl font-semibold text-white mt-2 mb-2">Brand Identity</h3>
+              <p class="font-body text-gray-500 text-sm">Complete visual branding package</p>
+            </div>
+            <div class="absolute inset-0 bg-pink-500/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+          </div>
+          
+          <!-- Portfolio Card 5 -->
+          <div class="group relative bg-gradient-to-br from-gray-900 to-black rounded-2xl overflow-hidden border border-pink-500/20 card-hover">
+            <div class="aspect-video bg-gradient-to-br from-purple-900/30 to-indigo-900/30 flex items-center justify-center">
+              <svg class="w-16 h-16 text-pink-500/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/>
+              </svg>
+            </div>
+            <div class="p-6">
+              <span class="text-pink-400 text-xs font-body uppercase tracking-wider">Podcast</span>
+              <h3 class="font-display text-xl font-semibold text-white mt-2 mb-2">Podcast Launch</h3>
+              <p class="font-body text-gray-500 text-sm">Full production & promotion</p>
+            </div>
+            <div class="absolute inset-0 bg-pink-500/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+          </div>
+          
+          <!-- Portfolio Card 6 -->
+          <div class="group relative bg-gradient-to-br from-gray-900 to-black rounded-2xl overflow-hidden border border-pink-500/20 card-hover">
+            <div class="aspect-video bg-gradient-to-br from-pink-900/30 to-purple-900/30 flex items-center justify-center">
+              <svg class="w-16 h-16 text-pink-500/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"/>
+              </svg>
+            </div>
+            <div class="p-6">
+              <span class="text-pink-400 text-xs font-body uppercase tracking-wider">Launch</span>
+              <h3 class="font-display text-xl font-semibold text-white mt-2 mb-2">Product Launch</h3>
+              <p class="font-body text-gray-500 text-sm">End-to-end launch management</p>
+            </div>
+            <div class="absolute inset-0 bg-pink-500/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Divider -->
+    <div class="section-divider max-w-4xl mx-auto"></div>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 px-6 relative">
+      <!-- Lightning Accent -->
+      <svg class="absolute top-1/2 right-0 w-20 h-40 -translate-y-1/2 glow-effect opacity-30" viewBox="0 0 50 100" fill="none">
+        <path d="M25 0 L15 40 L25 40 L10 100 L35 50 L22 50 Z" fill="#ec4899"/>
+      </svg>
+      
+      <div class="max-w-4xl mx-auto text-center relative z-10">
+        <p class="text-pink-400 font-body text-sm tracking-widest uppercase mb-4">Let's Connect</p>
+        <h2 id="contact-heading" class="font-display text-4xl md:text-5xl font-bold mb-6 gradient-text">Ready to Work Together?</h2>
+        <p id="contact-text" class="font-body text-gray-400 text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
+          I'm excited to hear about your project! Whether you need help with social media, design, or launching your next big thing — let's make it happen together. Drop me a message and let's create something amazing! 💫
+        </p>
+        
+        <a href="mailto:hello@darrylmae.com" id="contact-button" class="inline-block bg-gradient-to-r from-pink-600 to-pink-500 text-white font-semibold px-12 py-5 rounded-full btn-glow font-body tracking-wide text-lg mb-12">
+          Work With Me Now
+        </a>
+        
+        <!-- Social Links -->
+        <div class="flex justify-center gap-6 mb-8">
+          <a href="#" class="w-12 h-12 bg-gray-900 border border-pink-500/30 rounded-full flex items-center justify-center text-pink-400 hover:bg-pink-500/20 transition-colors">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+            </svg>
+          </a>
+          <a href="#" class="w-12 h-12 bg-gray-900 border border-pink-500/30 rounded-full flex items-center justify-center text-pink-400 hover:bg-pink-500/20 transition-colors">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+          </a>
+          <a href="#" class="w-12 h-12 bg-gray-900 border border-pink-500/30 rounded-full flex items-center justify-center text-pink-400 hover:bg-pink-500/20 transition-colors">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+          </a>
+          <a href="#" class="w-12 h-12 bg-gray-900 border border-pink-500/30 rounded-full flex items-center justify-center text-pink-400 hover:bg-pink-500/20 transition-colors">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 px-6 border-t border-pink-500/20">
+      <div class="max-w-6xl mx-auto flex fl
